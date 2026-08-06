@@ -7,7 +7,7 @@ if(COMMAND cmake_policy)
 	cmake_policy(SET CMP0005 NEW)
 endif(COMMAND cmake_policy)
 
-include(darling_exe)
+include(osxie_exe)
 add_definitions(-DHAVE_CONFIG_H)
 add_definitions(-DSYSCONFDIR="/etc")
 
@@ -36,14 +36,14 @@ set(nano_sources
 	src/winio.c
 )
 
-add_darling_executable(nano ${nano_sources})
+add_osxie_executable(nano ${nano_sources})
 
 target_link_libraries(nano ncurses)
 
 install(TARGETS nano
-	DESTINATION libexec/darling/usr/bin)
+	DESTINATION libexec/osxie/usr/bin)
 
-install(FILES nanorc DESTINATION libexec/darling/private/etc)
+install(FILES nanorc DESTINATION libexec/osxie/private/etc)
 
-install(FILES doc/nano.1 doc/rnano.1 DESTINATION libexec/darling/usr/share/man/man1)
-install(FILES doc/nanorc.5 DESTINATION libexec/darling/usr/share/man/man5)
+install(FILES doc/nano.1 doc/rnano.1 DESTINATION libexec/osxie/usr/share/man/man1)
+install(FILES doc/nanorc.5 DESTINATION libexec/osxie/usr/share/man/man5)
